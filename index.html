@@ -1,0 +1,1941 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOPAMINE STORE.</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root{
+  --ink:#11110f;
+  --paper:#f1f0e9;
+  --white:#fffefa;
+  --acid:#d9ff35;
+  --blue:#334bff;
+  --orange:#ff5b2e;
+  --line:rgba(17,17,15,.2);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans KR',sans-serif;
+  overflow-x:hidden;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.mono{font-family:'DM Mono',monospace;letter-spacing:.04em}
+
+/* HEADER */
+header{
+  height:76px;
+  padding:0 4.5vw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--ink);
+  background:var(--paper);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo{
+  font:25px 'Archivo Black',sans-serif;
+  letter-spacing:-1.5px;
+  cursor:pointer;
+}
+.logo span{color:var(--blue)}
+.nav{
+  display:flex;
+  align-items:center;
+  gap:34px;
+  font:11px 'DM Mono',monospace;
+  letter-spacing:.08em;
+}
+.nav span{cursor:pointer}
+.nav .cart-link{
+  background:var(--acid);
+  padding:11px 15px;
+  border:1px solid var(--ink);
+}
+
+/* PAGE */
+.page{
+  display:none;
+  min-height:calc(100vh - 76px);
+}
+.page.active{display:block}
+
+/* HERO */
+.hero{
+  padding:6.5vw 4.5vw 4vw;
+  border-bottom:1px solid var(--ink);
+  position:relative;
+  overflow:hidden;
+}
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:5vw;
+  font:11px 'DM Mono',monospace;
+}
+.hero h1{
+  font:clamp(58px,10.5vw,160px)/.82 'Archivo Black',sans-serif;
+  letter-spacing:-.085em;
+}
+.hero h1 .outline{
+  -webkit-text-stroke:1.5px var(--ink);
+  color:transparent;
+}
+.hero h1 .acid{color:var(--blue)}
+.hero-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-top:4.5vw;
+  gap:30px;
+}
+.hero-bottom p{
+  font-size:14px;
+  line-height:1.8;
+  max-width:370px;
+}
+.hero-stamp{
+  width:112px;
+  height:112px;
+  border:1px solid var(--ink);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  font:10px/1.4 'DM Mono';
+  transform:rotate(-12deg);
+  background:var(--acid);
+}
+
+/* TICKER */
+.ticker{
+  background:var(--acid);
+  border-bottom:1px solid var(--ink);
+  overflow:hidden;
+  white-space:nowrap;
+  padding:12px 0;
+  font:12px 'DM Mono';
+}
+.ticker-track{
+  display:inline-block;
+  animation:marquee 24s linear infinite;
+}
+@keyframes marquee{
+  to{transform:translateX(-50%)}
+}
+
+/* PRODUCTS */
+.shop-head{
+  padding:28px 4.5vw 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+}
+.shop-head h2{
+  font:34px 'Archivo Black';
+  letter-spacing:-1.5px;
+}
+.shop-head p{font:10px 'DM Mono'}
+
+.product-grid{
+  padding:0 4.5vw 100px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:34px 15px;
+}
+.product-card{cursor:pointer;min-width:0}
+.product-visual{
+  height:clamp(210px,25vw,360px);
+  background:transparent;
+  position:relative;
+  overflow:hidden;
+  border:0;
+  display:grid;
+  place-items:center;
+  transition:transform .35s;
+}
+.product-card:hover .product-visual{
+  transform:translateY(-6px);
+}
+.product-visual:before{display:none;}
+.product-visual .index{display:none;}
+.product-visual .tag{display:none;}
+.product-image{
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  display:block;
+  object-fit:contain;
+  padding:0;
+  background:transparent;
+  mix-blend-mode:normal;
+  z-index:1;
+  transition:transform .55s;
+}
+.product-card:hover .product-image{
+  transform:scale(1.055);
+}
+.image-placeholder{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:25px;
+  text-align:center;
+  color:rgba(17,17,15,.48);
+  font:10px/1.8 'DM Mono';
+}
+.image-placeholder b{
+  display:block;
+  font:clamp(22px,3vw,42px) 'Archivo Black';
+  color:rgba(17,17,15,.22);
+  margin-bottom:10px;
+}
+.product-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 0 0;
+  border-top:1px solid var(--ink);
+  margin-top:10px;
+}
+.product-name{
+  font-size:13px;
+  font-weight:700;
+  line-height:1.45;
+  max-width:75%;
+}
+.product-price{
+  font:11px 'DM Mono';
+  white-space:nowrap;
+}
+.product-sub{
+  font:9px 'DM Mono';
+  color:#777;
+  margin-top:5px;
+}
+
+/* DETAIL */
+.detail-wrap{padding:5vw 7vw 100px}
+.breadcrumb{
+  font:10px 'DM Mono';
+  margin-bottom:28px;
+  color:#666;
+  cursor:pointer;
+}
+.detail-top{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:6vw;
+}
+.detail-art{
+  height:620px;
+  border:1px solid var(--ink);
+  background:#deddd4;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.detail-art .product-image{
+  padding:8%;
+}
+.detail-art .detail-label{
+  position:absolute;
+  left:22px;
+  bottom:22px;
+  font:10px 'DM Mono';
+  z-index:2;
+}
+.detail-info{padding:25px 0}
+.detail-kicker{
+  font:10px 'DM Mono';
+  color:var(--blue);
+  margin-bottom:24px;
+}
+.detail-info h2{
+  font:clamp(34px,4.5vw,65px)/.95 'Archivo Black';
+  letter-spacing:-.06em;
+  margin-bottom:22px;
+}
+.detail-price{
+  font:18px 'DM Mono';
+  margin:24px 0;
+}
+.detail-desc{
+  font-size:14px;
+  line-height:1.9;
+  color:#555;
+  border-top:1px solid var(--line);
+  padding-top:22px;
+}
+.quantity-box{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:18px 0;
+  margin:36px 0 20px;
+  font:11px 'DM Mono';
+}
+.quantity-controls{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+.quantity-controls button{
+  border:0;
+  background:none;
+  font-size:22px;
+}
+.action-btns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.btn{
+  padding:17px;
+  border:1px solid var(--ink);
+  font-size:12px;
+  font-weight:700;
+}
+.btn-outline{background:transparent;color:var(--ink)}
+.btn-solid{background:var(--ink);color:white}
+.btn:hover{background:var(--acid);color:var(--ink)}
+.detail-long{
+  margin-top:100px;
+  border-top:1px solid var(--ink);
+  padding-top:25px;
+}
+.detail-long h3{
+  font:26px 'Archivo Black';
+  margin-bottom:15px;
+}
+.detail-long p{
+  font-size:13px;
+  line-height:1.9;
+  max-width:600px;
+  color:#666;
+}
+.detail-spec{
+  margin-top:35px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.detail-spec div{
+  padding:20px;
+  border-right:1px solid var(--line);
+  font:10px/1.7 'DM Mono';
+}
+.detail-spec strong{
+  display:block;
+  font:700 12px 'Noto Sans KR';
+  margin-bottom:8px;
+}
+
+/* EXTENDED DETAIL PAGE */
+.detail-extra{margin-top:90px}
+.detail-extra .detail-story-head{
+  background:var(--ink);color:#fff;padding:8vw 7vw;margin:0 -7vw 0;
+  min-height:360px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.detail-story-head .story-eyebrow{font:10px 'DM Mono';color:var(--acid);letter-spacing:.08em}
+.detail-story-head h3{font:clamp(48px,9vw,128px)/.88 'Archivo Black';letter-spacing:-.075em;white-space:pre-line;margin:70px 0 20px;max-width:1100px}
+.detail-story-head .story-index{font:10px 'DM Mono';color:#aaa}
+.detail-story-intro{display:grid;grid-template-columns:.7fr 1.3fr;gap:7vw;padding:85px 0;border-bottom:1px solid var(--line)}
+.detail-story-intro .story-label{font:10px 'DM Mono';color:var(--blue)}
+.detail-story-intro p{font-size:clamp(17px,2vw,25px);line-height:1.85;max-width:850px;margin:0}
+.detail-story-points{padding:75px 0;border-bottom:1px solid var(--line)}
+.detail-story-points h4,.detail-story-scene h4{font:clamp(28px,4vw,54px)/1 'Archivo Black';letter-spacing:-.05em;margin:0 0 35px}
+.detail-story-point{display:grid;grid-template-columns:160px 1fr;gap:25px;padding:23px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.7}
+.detail-story-point b{font:11px 'DM Mono';color:var(--blue)}
+.detail-story-scene{display:grid;grid-template-columns:1fr 1fr;gap:7vw;padding:85px 0;border-bottom:1px solid var(--line)}
+.detail-story-scene p{font-size:14px;line-height:2;color:#666;max-width:620px;margin:0}
+.detail-story-banner{margin:0 -7vw;background:var(--acid);padding:8vw 7vw;min-height:330px;display:flex;align-items:center}
+.detail-story-banner p{font:clamp(42px,8vw,110px)/.9 'Archivo Black';letter-spacing:-.07em;white-space:pre-line;margin:0}
+.detail-story-notice{padding:28px 0 10px;font:10px/1.8 'DM Mono';color:#777;max-width:720px}
+/* LONG SCROLLING PRODUCT DETAIL */
+.detail-photo-wide{margin:75px -7vw 0;background:#e8e7e1;min-height:520px;display:grid;place-items:center;overflow:hidden;position:relative}
+.detail-photo-wide img{width:100%;height:620px;object-fit:contain;padding:5vw;display:block}
+.detail-photo-wide figcaption,.detail-photo-grid figcaption{position:absolute;left:25px;bottom:22px;font:10px 'DM Mono';letter-spacing:.08em;color:#333}
+.detail-photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px -7vw 0}
+.detail-photo-card{height:520px;position:relative;overflow:hidden;background:#eeede8;display:grid;place-items:center}
+.detail-photo-card:nth-child(2){background:#d8d7cf}
+.detail-photo-card img{width:100%;height:100%;object-fit:contain;padding:9%;mix-blend-mode:multiply}
+.detail-photo-card figcaption{color:#333}
+.detail-editorial{padding:105px 0;display:grid;grid-template-columns:.65fr 1.35fr;gap:7vw;border-bottom:1px solid var(--line)}
+.detail-editorial .editorial-label{font:10px 'DM Mono';color:var(--blue)}
+.detail-editorial h4{font:clamp(36px,5vw,70px)/.95 'Archivo Black';letter-spacing:-.06em;margin:0 0 25px}
+.detail-editorial p{font-size:15px;line-height:2;color:#555;max-width:760px;margin:0}
+.detail-photo-caption{padding:18px 0 65px;display:flex;justify-content:space-between;gap:20px;font:10px/1.7 'DM Mono';color:#777}
+.detail-last-copy{padding:90px 0 30px;text-align:center}
+.detail-last-copy strong{display:block;font:clamp(38px,7vw,92px)/.9 'Archivo Black';letter-spacing:-.07em;margin-bottom:25px}
+.detail-last-copy span{font:10px 'DM Mono';color:#777}
+
+/* CART / ACCOUNT / CHECKOUT */
+.simple-wrap{
+  max-width:900px;
+  margin:auto;
+  padding:6vw 5vw 100px;
+}
+.section-title{
+  font:clamp(38px,6vw,76px)/.9 'Archivo Black';
+  letter-spacing:-.06em;
+  margin-bottom:45px;
+}
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 0;
+  border-top:1px solid var(--ink);
+  gap:20px;
+}
+.cart-item strong{font-size:14px}
+.cart-item small{
+  display:block;
+  color:#777;
+  margin-top:7px;
+  font:10px 'DM Mono';
+}
+.cart-item button{
+  border:0;
+  background:none;
+  text-decoration:underline;
+  font-size:11px;
+}
+.cart-total{
+  display:flex;
+  justify-content:space-between;
+  padding:25px 0;
+  border-top:1px solid var(--ink);
+  font:13px 'DM Mono';
+}
+.empty{
+  padding:70px 0;
+  text-align:center;
+  color:#777;
+  font:12px 'DM Mono';
+}
+.profile-box{
+  border:1px solid var(--ink);
+  padding:30px;
+  background:var(--acid);
+}
+.profile-box h3{
+  font:28px 'Archivo Black';
+  margin-bottom:12px;
+}
+.profile-box p{font-size:12px;line-height:2}
+.checkout-intro{
+  font-size:13px;
+  color:#666;
+  margin:-25px 0 40px;
+  line-height:1.8;
+}
+.form-group{margin-bottom:25px}
+.form-group label{
+  display:block;
+  font:10px 'DM Mono';
+  margin-bottom:10px;
+}
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:16px 0;
+  border:0;
+  border-bottom:1px solid var(--ink);
+  background:transparent;
+  border-radius:0;
+  outline:none;
+  font-size:14px;
+}
+.form-group input:focus,
+.form-group textarea:focus{
+  border-color:var(--blue);
+  border-bottom-width:2px;
+}
+.checkout-submit-btn{
+  width:100%;
+  padding:20px;
+  background:var(--blue);
+  color:white;
+  border:1px solid var(--blue);
+  font:12px 'DM Mono';
+  margin-top:20px;
+}
+.checkout-submit-btn:hover{
+  background:var(--acid);
+  color:var(--ink);
+}
+
+/* FOOTER */
+footer{
+  padding:28px 4.5vw;
+  border-top:1px solid var(--ink);
+  display:flex;
+  justify-content:space-between;
+  font:9px 'DM Mono';
+  color:#666;
+}
+.toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,100px);
+  background:var(--acid);
+  border:1px solid var(--ink);
+  padding:13px 20px;
+  font:11px 'DM Mono';
+  z-index:80;
+  transition:.35s;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* DIGITAL COLLAPSE */
+
+/* DIGITAL COLLAPSE */
+
+body.payment-tearing {
+  overflow: hidden;
+}
+
+body.payment-tearing #page-checkout {
+  animation: slowTear 3s ease-in forwards;
+}
+
+body.payment-tearing header,
+body.payment-tearing footer {
+  animation: slowTear 3s ease-in forwards;
+}
+
+body.payment-tearing .section-title {
+  animation: textDrift 2.7s ease-in-out forwards;
+}
+
+body.payment-tearing .form-group {
+  animation: fieldDrift 2.8s ease-in-out forwards;
+}
+
+body.payment-tearing .checkout-submit-btn {
+  animation: buttonDrift 2.4s ease-in-out forwards;
+}
+
+@keyframes slowTear {
+  0%, 25% {
+    transform: translate(0,0);
+    filter: none;
+    opacity: 1;
+  }
+  35% {
+    transform: translate(1px,0);
+  }
+  45% {
+    transform: translate(-2px,1px);
+    filter: contrast(1.08);
+  }
+  55% {
+    transform: translate(3px,-1px);
+    filter: contrast(1.15);
+  }
+  65% {
+    transform: translate(-4px,2px) skewX(-.5deg);
+  }
+  75% {
+    transform: translate(5px,-2px) skewX(1deg);
+    filter: contrast(1.3);
+  }
+  85% {
+    transform: translate(-8px,3px) skewX(-2deg);
+    filter: contrast(1.6);
+  }
+  100% {
+    transform: translate(12px,-5px) skewX(4deg) scale(1.03);
+    filter: blur(3px) contrast(2);
+    opacity: 0;
+  }
+}
+
+@keyframes textDrift {
+  0%, 35% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+  65% { transform: translateX(-4px); }
+  80% { transform: translateX(7px); }
+  100% { transform: translateX(-12px); opacity: .2; }
+}
+
+@keyframes fieldDrift {
+  0%, 30% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(-2px); }
+  65% { transform: translateX(4px); }
+  80% { transform: translateX(-8px); }
+  100% { transform: translateX(20px); opacity: 0; }
+}
+
+@keyframes buttonDrift {
+  0%, 30% { transform: translate(0,0); }
+  45% { transform: translate(2px,-1px); }
+  60% { transform: translate(-5px,2px); }
+  75% { transform: translate(8px,-3px); }
+  100% { transform: translate(-20px,5px); opacity: 0; }
+}
+
+/* 페이지가 찢어지는 조각 */
+.page-shard {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  z-index: 1001;
+  pointer-events: none;
+  background: var(--paper);
+  animation: shardFly var(--shard-time) cubic-bezier(.6,0,.8,.2) var(--shard-delay) forwards;
+}
+
+@keyframes shardFly {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) rotate(0) scale(1);
+  }
+  20% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--shard-x),var(--shard-y))
+      rotate(var(--shard-rotate)) scale(.65);
+    filter: blur(4px);
+  }
+}
+
+/* 컬러 글리치 화면 */
+#void {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: transparent;
+  color: #fff;
+  display: none;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+#void.active {
+  display: block;
+}
+
+.void-noise {
+  position: absolute;
+  inset: -30%;
+  opacity: .3;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: noiseDrift .08s steps(3,end) infinite;
+}
+
+@keyframes noiseDrift {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(5%,-4%); }
+}
+
+.void-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+#void.burst .void-flash {
+  animation: flashBurst 1.4s steps(2,end) infinite;
+}
+
+@keyframes flashBurst {
+  0%, 8%, 17%, 27%, 39%, 51%, 68%, 83% { opacity: .95; }
+  4%, 13%, 22%, 33%, 45%, 60%, 75%, 100% { opacity: 0; }
+}
+
+.void-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .35;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(255,255,255,.35) 3px,
+    transparent 4px 6px
+  );
+  mix-blend-mode: screen;
+}
+
+.void-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size: 4px 4px;
+}
+
+#void.stutter .void-grid {
+  opacity: .4;
+  animation: gridFlicker .12s steps(2,end) infinite;
+}
+
+@keyframes gridFlicker {
+  50% { opacity: .05; }
+}
+
+/* 가로로 찢어지는 컬러 줄 */
+.glitch-bar {
+  position: absolute;
+  z-index: 12;
+  left: -10%;
+  width: 120%;
+  height: var(--h);
+  top: var(--top);
+  background: var(--bar);
+  opacity: 0;
+  transform: translateX(0);
+  mix-blend-mode: screen;
+}
+
+#void.burst .glitch-bar {
+  animation: barTear var(--dur) steps(2,end) var(--delay) infinite;
+}
+
+@keyframes barTear {
+  0%, 65%, 100% {
+    opacity: 0;
+    transform: translateX(0) scaleX(1);
+  }
+  68% {
+    opacity: 1;
+    transform: translateX(-8%) scaleX(1.15);
+  }
+  72% {
+    opacity: .8;
+    transform: translateX(9%) scaleX(.8);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(-3%) scaleX(1.08);
+  }
+  84% {
+    opacity: 0;
+    transform: translateX(5%);
+  }
+}
+
+/* 화면을 가득 채우는 픽셀 */
+.pixel-block {
+  position: absolute;
+  z-index: 14;
+  background: var(--c);
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  opacity: 0;
+  filter: blur(var(--blur));
+}
+
+#void.burst .pixel-block {
+  animation: pixelExplode var(--dur) steps(5,end) var(--delay) forwards;
+}
+
+@keyframes pixelExplode {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) scale(.2) rotate(0);
+  }
+  12% { opacity: 1; }
+  45% {
+    opacity: .9;
+    transform: translate(var(--dx),var(--dy)) scale(1.5) rotate(var(--rot));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--end-x),var(--end-y)) scale(.05) rotate(var(--rot));
+    filter: blur(12px);
+  }
+}
+
+/* 두 번의 강한 화면 버벅임 */
+#void.stutter {
+  animation: screenLag .32s steps(2,end) infinite;
+}
+
+@keyframes screenLag {
+  0%,100% {
+    transform: translate(0,0) skew(0);
+    filter: none;
+  }
+  12% {
+    transform: translate(-12px,4px) skewX(2deg);
+    filter: contrast(2.5) saturate(2);
+  }
+  18% {
+    transform: translate(15px,-5px) skewX(-3deg);
+    filter: hue-rotate(100deg);
+  }
+  25% {
+    transform: translate(-4px,0);
+    filter: invert(.35) contrast(2);
+  }
+  42% {
+    transform: translate(0,0);
+    filter: none;
+  }
+  60% {
+    transform: translate(9px,2px) skewY(1deg);
+    filter: contrast(3);
+  }
+  66% {
+    transform: translate(-14px,-3px);
+    filter: hue-rotate(-90deg);
+  }
+  73% {
+    transform: translate(0,0);
+    filter: none;
+  }
+}
+
+/* 마지막 흰 화면 */
+#final-white-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #fff;
+  z-index: 9999999;
+  display: none;
+  opacity: 0;
+  pointer-events: all;
+}
+
+#final-white-screen.show {
+  display: block;
+  opacity: 1;
+  animation: whiteReveal 1.5s ease forwards;
+}
+
+@keyframes whiteReveal {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  42% { opacity: .82; }
+  48%,100% { opacity: 1; }
+}
+
+
+/* EXTRA SHOP EXPERIENCE */
+.urgency-strip{background:#11110f;color:#fff;padding:11px 4.5vw;display:flex;justify-content:space-between;align-items:center;gap:15px;font:10px 'DM Mono';}
+.urgency-strip strong{color:var(--acid);font-weight:500}
+.shop-alert{position:fixed;right:22px;bottom:22px;z-index:90;background:#fffefa;border:1px solid #111;padding:14px 17px;max-width:280px;box-shadow:5px 5px 0 var(--acid);font-size:11px;line-height:1.6;transform:translateX(130%);transition:transform .45s;}
+.shop-alert.show{transform:translateX(0)}.shop-alert b{display:block;font:10px 'DM Mono';margin-bottom:4px;color:var(--blue)}
+.review-section{padding:0 4.5vw 95px;}
+.review-head{display:flex;justify-content:space-between;align-items:end;border-top:1px solid #111;padding:28px 0 20px;}
+.review-head h3{font:30px 'Archivo Black';letter-spacing:-1px}.review-head span{font:10px 'DM Mono'}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.review-card{border:1px solid #111;padding:22px;min-height:150px;background:#fffefa;}
+.review-stars{color:var(--blue);font:12px 'DM Mono';margin-bottom:14px}.review-card p{font-size:12px;line-height:1.8}.review-card small{display:block;margin-top:18px;font:9px 'DM Mono';color:#777}
+.interaction-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(17,17,15,.5)}
+.interaction-modal.show{display:flex}.modal-card{width:min(430px,100%);background:#fffefa;border:1px solid #111;padding:30px;box-shadow:8px 8px 0 var(--acid);}
+.modal-card h3{font:30px 'Archivo Black';line-height:1;margin-bottom:12px}.modal-card p{font-size:13px;line-height:1.8;margin:10px 0 20px}.modal-actions{display:flex;gap:9px}.modal-actions button{flex:1;padding:13px;border:1px solid #111;background:#fff;font-size:11px}.modal-actions .primary{background:#111;color:#fff}
+.reward-wheel{height:160px;border:1px dashed #111;display:grid;place-items:center;margin:20px 0;background:var(--acid);font:25px 'Archivo Black';text-align:center;}
+@media(max-width:560px){.urgency-strip{padding:10px 5vw;font-size:8px}.review-grid{grid-template-columns:1fr}.review-section{padding:0 5vw 65px}.review-head h3{font-size:23px}.shop-alert{right:12px;bottom:12px;max-width:245px}}
+
+
+/* FINAL POPUP OVERLOAD — clean, realistic interface */
+.final-popup-layer{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;}
+.final-popup{position:absolute;width:min(340px,86vw);background:#fff;color:#242424;border:1px solid #dedede;border-radius:9px;padding:0;box-shadow:0 12px 38px rgba(0,0,0,.17);font-family:Arial,Helvetica,sans-serif;animation:popupCrash .22s ease-out both;overflow:hidden;pointer-events:none;}
+.final-popup .popup-head{height:35px;padding:0 12px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #ededed;font-size:10px;color:#777;letter-spacing:.02em;}
+.final-popup .popup-dot{width:7px;height:7px;border-radius:50%;background:#222;display:inline-block;}
+.final-popup .popup-close{margin-left:auto;color:#999;font-size:15px;line-height:1;}
+.final-popup .popup-body{padding:13px 15px 15px;}
+.final-popup strong{display:block;font-size:14px;font-weight:600;line-height:1.35;margin:0 0 5px;color:#222;letter-spacing:0;}
+.final-popup .popup-copy{font-size:11px;line-height:1.55;color:#777;}
+.final-popup .popup-action{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:4px;background:#222;color:white;font-size:10px;}
+.final-popup .popup-action.soft{background:#f4f4f4;color:#555;}
+.final-stats{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(500px,90vw);background:#fff;color:#111;border:1px solid #ddd;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.22);padding:24px 25px;z-index:45;animation:statsIn .5s ease both;font-family:Arial,Helvetica,sans-serif;}
+.final-stats .stats-label{font-size:10px;color:#777;letter-spacing:.12em;border-bottom:1px solid #eee;padding-bottom:12px;}
+.final-stats h2{font-size:22px;line-height:1.2;margin:16px 0 20px;font-weight:650;letter-spacing:-.04em;}
+.final-stats .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.final-stats .stats-cell{background:#f6f6f6;border-radius:7px;padding:14px 10px;}
+.final-stats .stats-cell small{display:block;font-size:9px;color:#888;margin-bottom:8px;letter-spacing:.04em;}
+.final-stats .stats-cell b{font-size:22px;font-weight:650;letter-spacing:-.03em;}
+.final-stats .stats-note{font-size:11px;color:#777;line-height:1.6;margin-top:16px;}
+@keyframes popupCrash{0%{opacity:0;transform:translateY(18px) scale(.96);}100%{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes statsIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.98);}100%{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+/* MOBILE */
+@media(max-width:560px){
+  header{padding:0 5vw;height:65px}
+  .logo{font-size:19px}
+  .nav{gap:13px;font-size:9px}
+  .hero{padding:55px 5vw 35px}
+  .hero-top{margin-bottom:55px}
+  .hero-bottom{align-items:start}
+  .hero-stamp{
+    width:78px;
+    height:78px;
+    font-size:8px;
+    flex-shrink:0;
+  }
+  .shop-head{padding:25px 5vw 15px}
+  .product-grid{
+    padding:0 5vw 70px;
+    gap:24px 10px;
+  }
+  .product-visual{height:210px}
+  .product-name{font-size:11px}
+  .product-price{font-size:9px}
+  .detail-wrap{padding:35px 5vw 70px}
+  .detail-art{height:350px}
+  .detail-extra{margin-top:65px}
+  .detail-extra .detail-story-head{margin:0 -5vw;padding:14vw 5vw;min-height:290px}
+  .detail-story-head h3{font-size:clamp(43px,12vw,70px);margin:55px 0 20px}
+  .detail-story-intro{grid-template-columns:1fr;gap:22px;padding:55px 0}
+  .detail-story-intro p{font-size:16px}
+  .detail-story-points{padding:55px 0}
+  .detail-story-point{grid-template-columns:1fr;gap:8px;padding:18px 0}
+  .detail-story-scene{grid-template-columns:1fr;gap:20px;padding:55px 0}
+  .detail-story-banner{margin:0 -5vw;padding:14vw 5vw;min-height:240px}
+  .detail-story-banner p{font-size:clamp(40px,11vw,65px)}
+  .detail-photo-wide{margin:55px -5vw 0;min-height:360px}
+  .detail-photo-wide img{height:390px;padding:8vw}
+  .detail-photo-grid{grid-template-columns:1fr;margin:10px -5vw 0;gap:10px}
+  .detail-photo-card{height:340px}
+  .detail-editorial{grid-template-columns:1fr;gap:25px;padding:65px 0}
+  .detail-photo-caption{padding-bottom:45px;flex-direction:column;gap:5px}
+  .detail-last-copy{padding:65px 0 20px}
+  .simple-wrap{padding:55px 5vw 80px}
+  .detail-spec{grid-template-columns:1fr}
+  .detail-spec div{
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+  footer{
+    padding:22px 5vw;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo" onclick="showPage('home')">DOPAMINE<span>®</span> STORE.</div>
+  <nav class="nav">
+    <span onclick="showPage('home')">SHOP / 10</span>
+    <span class="cart-link" onclick="showPage('cart')">BAG (<b id="cart-count">0</b>)</span>
+    <span onclick="showPage('mypage')">ACCOUNT</span>
+  </nav>
+</header>
+
+<main>
+
+<section id="page-home" class="page active">
+  <div class="hero">
+
+
+    <h1>
+      BUY<br>
+      <span class="outline">MORE.</span><br>
+      <span class="acid">FEEL</span><br>
+      MORE.
+    </h1>
+
+    <div class="hero-bottom">
+      <p>
+        지루한 현실을 압도할 단 한 번의 클릭.<br>
+        당신의 감각을 가장 빠르게 깨우는 자극을 만나보세요.
+      </p>
+      <div class="hero-stamp">
+        100%<br>INSTANT<br>PLEASURE
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      NO WAITING — NO THINKING — JUST FEEL IT — INSTANT REWARD —
+      NO WAITING — NO THINKING — JUST FEEL IT — INSTANT REWARD —
+    </div>
+  </div>
+  <div class="urgency-strip"><span>FLASH DEAL / <strong>오늘만 특별한 혜택</strong></span><span>DEAL ENDS IN <strong id="deal-timer">09:59</strong></span><span id="fake-stock">현재 7명이 이 상품을 보고 있습니다.</span></div>
+
+  <div class="shop-head">
+    <div>
+      <p class="mono">CURATED FOR YOUR BRAIN</p>
+      <h2>THE GOOD STUFF.</h2>
+    </div>
+    <p>01 — 10 / ALL ITEMS</p>
+  </div>
+
+  <div class="product-grid" id="product-grid"></div>
+  <section class="review-section"><div class="review-head"><h3>REAL(?) REVIEWS.</h3><span>REVIEW ARCHIVE / 003</span></div><div class="review-grid" id="review-grid"></div></section>
+</section>
+
+<section id="page-detail" class="page">
+  <div class="detail-wrap">
+    <div class="breadcrumb" onclick="showPage('home')">
+      SHOP　/　PRODUCT DETAIL
+    </div>
+
+    <div class="detail-top">
+      <div class="detail-art" id="detail-art">
+        <span class="detail-label">DS® OBJECT STUDY / 001</span>
+      </div>
+
+      <div class="detail-info">
+        <div class="detail-kicker mono">
+          DOPAMINE LAB. / LIMITED STIMULATION
+        </div>
+        <h2 id="detail-title">PRODUCT NAME</h2>
+        <div class="detail-price" id="detail-price">₩ 0</div>
+        <p class="detail-desc" id="detail-desc"></p>
+
+        <div class="quantity-box">
+          <span>QUANTITY</span>
+          <div class="quantity-controls">
+            <button onclick="changeQty(-1)">−</button>
+            <b id="qty-num">1</b>
+            <button onclick="changeQty(1)">＋</button>
+          </div>
+        </div>
+
+        <div class="action-btns">
+          <button class="btn btn-outline" onclick="addToCartFromDetail()">
+            ADD TO BAG
+          </button>
+          <button class="btn btn-solid" onclick="proceedCheckoutFromDetail()">
+            BUY NOW ↗
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-long">
+      <h3 id="detail-long-title">WHY YOU WANT IT.</h3>
+      <p id="detail-long-desc">
+        당신이 원하는 순간, 원하는 만큼의 자극.
+        복잡한 생각은 잠시 미뤄두고 눈앞의 감각에 집중하세요.
+        가장 빠른 만족을 위해 설계된 가상의 제품입니다.
+      </p>
+
+      <div class="detail-spec" id="detail-spec">
+        <div><strong>INSTANT</strong>즉각적인 반응</div>
+        <div><strong>INTENSE</strong>고농축 감각 설계</div>
+        <div><strong>LIMITLESS</strong>끝없이 이어지는 욕망</div>
+      </div>
+    </div>
+
+    <div class="detail-extra" id="detail-extra"></div>
+  </div>
+</section>
+
+<section id="page-cart" class="page">
+  <div class="simple-wrap">
+    <p class="mono" style="margin-bottom:20px">YOUR SELECTION / DS®</p>
+    <h1 class="section-title">SHOPPING<br>BAG.</h1>
+    <div id="cart-items-list"></div>
+    <div id="cart-action-area"></div>
+  </div>
+</section>
+
+<section id="page-mypage" class="page">
+  <div class="simple-wrap">
+    <p class="mono" style="margin-bottom:20px">MEMBER AREA / 001</p>
+    <h1 class="section-title">YOUR<br>PROFILE.</h1>
+    <div class="profile-box">
+      <h3>HELLO, CUSTOMER.</h3>
+      <p>
+        MEMBERSHIP : VVIP / MAXIMUM STIMULATION<br>
+        STATUS : ALWAYS ONLINE<br>
+        배송지 관리 : 결제 단계에서 입력할 수 있습니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="page-checkout" class="page">
+  <div class="simple-wrap">
+    <p class="mono" style="margin-bottom:20px">FINAL STEP / SECURE CHECKOUT</p>
+    <h1 class="section-title">ALMOST<br>YOURS.</h1>
+
+    <p class="checkout-intro">
+      마지막 단계입니다. 아래 정보를 입력하고 당신의 자극을 완성하세요.<br>
+      ※ 전시용 가상 쇼핑몰입니다. 입력 정보는 저장되거나 전송되지 않습니다.
+    </p>
+
+    <form id="checkout-form" onsubmit="triggerIllusion(event)">
+      <div class="form-group">
+        <label>01 / NAME</label>
+        <input type="text" required placeholder="수령인 성함">
+      </div>
+
+      <div class="form-group">
+        <label>02 / ADDRESS</label>
+        <input type="text" required placeholder="배송지 주소">
+      </div>
+
+      <div class="form-group">
+        <label>03 / PHONE NUMBER</label>
+        <input type="tel" required placeholder="010-0000-0000">
+      </div>
+
+      <div class="form-group">
+        <label>04 / DELIVERY NOTE (OPTIONAL)</label>
+        <textarea rows="2" placeholder="배송 메모"></textarea>
+      </div>
+
+      <button type="submit" class="checkout-submit-btn">
+        CONFIRM & PAY　↗
+      </button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>DOPAMINE® LAB. — INSTANT PLEASURE DIVISION</span>
+  <span>NOTHING IS AS REAL AS IT LOOKS.</span>
+  <span>© 2026 DS®</span>
+</footer>
+
+<div id="void">
+  <div class="void-noise"></div>
+  <div class="void-flash"></div>
+  <div class="void-grid"></div>
+  <div class="void-scanlines"></div>
+</div>
+
+<div id="final-white-screen"></div>
+
+<div class="shop-alert" id="shop-alert"><b>LIVE PURCHASE</b><span id="alert-copy">누군가 상품을 구매했습니다.</span></div>
+<div class="interaction-modal" id="reward-modal"><div class="modal-card"><h3>YOUR BONUS IS READY.</h3><p>장바구니에 담았으니 특별 보상을 확인하세요.</p><div class="reward-wheel" id="reward-result">TAP TO REVEAL</div><div class="modal-actions"><button onclick="closeReward()">그냥 쇼핑하기</button><button class="primary" onclick="revealReward()">보상 확인</button></div></div></div>
+<div class="interaction-modal" id="remove-modal"><div class="modal-card"><h3>WAIT. REALLY?</h3><p id="remove-copy">이 상품을 정말 삭제하시겠어요?</p><div class="modal-actions"><button onclick="closeRemove()">계속 둘래요</button><button class="primary" onclick="confirmRemove()">삭제하기</button></div></div></div>
+<div class="toast" id="toast">ADDED TO BAG</div>
+
+<script>
+
+/* PRODUCT DATA */
+const products = [
+  {
+    id:1,
+    image:"product-01.png",
+    name:"무한 도파민 중독 쿠키 BOX",
+    price:900,
+    desc:"한 입 베어 물 때마다 뇌를 간지럽히는 숏폼 알고리즘 맛. 멈출 수 없는 바삭한 자극.",
+    tone:"#ffffff",
+    tag:"BEST SELLER"
+  },
+  {
+    id:2,
+    image:"product-02.png",
+    name:"뇌 자극 에너지 드링크",
+    price:300,
+    desc:"마시는 즉시 감각이 선명해지는 듯한 기분. 잠들 틈 없이 이어지는 가상의 각성.",
+    tone:"#ffffff",
+    tag:"HOT"
+  },
+  {
+    id:3,
+    image:"product-03.png",
+    name:"디지털 도파민 캡슐 100정",
+    price:900,
+    desc:"지루한 현실을 잠시 잊게 만드는 고농축 가상 쾌락 캡슐.",
+    tone:"#ffffff",
+    tag:"LIMITED"
+  },
+  {
+    id:4,
+    image:"product-04.png",
+    name:"도파민 맥스 포션",
+    price:500,
+    desc:"혀끝에 한 방울. 일상의 모든 감각을 덮어버리는 강렬한 가상 액상.",
+    tone:"#ffffff",
+    tag:"NEW"
+  },
+  {
+    id:5,
+    image:"product-05.png",
+    name:"알고리즘 맛 스파클링 젤리",
+    price:500,
+    desc:"다음 영상, 또 다음 영상. 끊임없이 손이 가는 리듬을 닮은 젤리.",
+    tone:"#ffffff",
+    tag:"TRENDING"
+  },
+  {
+    id:6,
+    image:"product-06.png",
+    name:"하이퍼 포션 500ml",
+    price:200,
+    desc:"눈앞의 세계를 더 선명하고 빠르게 느끼게 해주는 가상의 포션.",
+    tone:"#ffffff",
+    tag:"TOP PICK"
+  },
+  {
+    id:7,
+    image:"product-07.png",
+    name:"가상 현실 블루베리 쿠키",
+    price:600,
+    desc:"현실의 무게를 잊을 만큼 달콤하고 강렬한 순간을 위한 쿠키.",
+    tone:"#ffffff",
+    tag:"EDITOR'S PICK"
+  },
+  {
+    id:8,
+    image:"product-08.png",
+    name:"즉각 각성 츄어블 캔디",
+    price:700,
+    desc:"입안에서 톡톡 터지는 자극. 다음 순간을 기다리게 만드는 캔디.",
+    tone:"#ffffff",
+    tag:"FRESH"
+  },
+  {
+    id:9,
+    image:"product-09.png",
+    name:"심야 숏폼 도파민 라떼",
+    price:400,
+    desc:"끝없이 이어지는 피드처럼 마지막 한 모금까지 놓치기 어려운 라떼.",
+    tone:"#ffffff",
+    tag:"NIGHT"
+  },
+  {
+    id:10,
+    image:"product-10.png",
+    name:"가상 자극 주입 데일리 패치",
+    price:500,
+    desc:"붙이는 순간 하루 종일 자극이 이어질 것만 같은 가상의 패치.",
+    tone:"#ffffff",
+    tag:"EXCLUSIVE"
+  }
+];
+
+/* PRODUCT DETAIL CONTENT */
+const productDetails = {
+  1: {
+    title: "ONE MORE BITE.",
+    description: "첫 입은 가볍게 시작하지만, 다음 한 입을 자연스럽게 기대하게 만드는 쿠키 BOX입니다. 바삭한 식감과 진한 단맛을 반복해서 떠올리도록 구성한 가상의 간식입니다. 잠깐의 휴식에도 계속 손이 가는 소비 습관을 표현합니다.",
+    specs: [
+      ["TEXTURE", "겉은 바삭하고 안은 부드러운 식감"],
+      ["FLAVOR", "짙은 단맛을 강조한 가상 플레이버"],
+      ["PACKAGE", "반복해서 열어보게 만드는 소형 BOX"]
+    ]
+  },
+  2: {
+    title: "STAY AWAKE.",
+    description: "한 모금만으로도 금세 정신이 또렷해질 것 같은 인상을 주는 에너지 드링크입니다. 강한 색과 빠른 문구로 즉각적인 각성을 약속하지만, 실제 효능을 가진 음료가 아닌 전시용 가상 제품입니다. 쉬지 않고 새로운 자극을 찾는 상태를 담았습니다.",
+    specs: [
+      ["VOLUME", "한 번에 마시기 좋은 캔 타입"],
+      ["IMPRESSION", "강렬하고 선명한 가상 에너지 이미지"],
+      ["CONCEPT", "멈춤 없이 이어지는 각성의 반복"]
+    ]
+  },
+  3: {
+    title: "100 DOSES OF NOW.",
+    description: "하루의 지루한 순간을 빠르게 바꿔줄 것처럼 보이는 디지털 도파민 캡슐입니다. 한 병에 100정이 들어 있는 설정으로, 만족을 오래 유지하기보다 계속해서 새로운 자극을 찾게 되는 모습을 표현합니다. 의약품이나 실제 섭취용 제품이 아닌 가상의 오브젝트입니다.",
+    specs: [
+      ["COUNT", "100 TABLETS / 가상 구성"],
+      ["FORM", "휴대와 보관이 쉬운 캡슐형 패키지"],
+      ["MESSAGE", "만족보다 다음 자극을 기다리는 상태"]
+    ]
+  },
+  4: {
+    title: "A DROP OF MORE.",
+    description: "혀끝에 한 방울 떨어뜨리면 평범한 순간도 특별해질 것 같은 도파민 맥스 포션입니다. 작은 용량에 강한 효과가 담겨 있다는 광고 문법을 활용해, 적은 양으로 큰 만족을 얻고 싶어 하는 소비 심리를 보여줍니다. 실제 사용을 위한 액상이 아닌 가상의 제품입니다.",
+    specs: [
+      ["FORMAT", "한 방울씩 연출하는 포션 타입"],
+      ["VISUAL", "고농축 액상을 연상시키는 패키지"],
+      ["CONCEPT", "작은 자극을 크게 느끼도록 만드는 광고"]
+    ]
+  },
+  5: {
+    title: "KEEP IT POPPING.",
+    description: "입안에서 톡톡 터지는 순간이 계속 이어질 것처럼 설계된 알고리즘 맛 스파클링 젤리입니다. 하나를 먹고 나면 다음 맛과 다음 식감을 궁금하게 만드는 구성을 통해, 끊임없이 다음 콘텐츠를 넘기는 행동을 젤리의 리듬으로 바꾸었습니다.",
+    specs: [
+      ["TEXTURE", "톡톡 터지는 듯한 가상 식감"],
+      ["FLAVOR", "여러 자극이 섞인 알고리즘 플레이버"],
+      ["EXPERIENCE", "다음 한 개를 기대하게 하는 연속성"]
+    ]
+  },
+  6: {
+    title: "TURN IT UP.",
+    description: "일상의 모든 장면을 더 빠르고 선명하게 느끼게 해줄 것 같은 하이퍼 포션입니다. 500ml 대용량이라는 설정과 과장된 제품 이미지를 통해 더 많이, 더 강하게 소비할수록 만족도 커질 것이라는 착각을 표현합니다. 실제 효과를 주장하는 제품은 아닙니다.",
+    specs: [
+      ["VOLUME", "500ml 가상 대용량 구성"],
+      ["IDENTITY", "강한 자극을 강조한 하이퍼 콘셉트"],
+      ["PROMISE", "감각을 계속 높여준다는 과장된 메시지"]
+    ]
+  },
+  7: {
+    title: "ESCAPE THE ORDINARY.",
+    description: "현실의 지루함을 잠시 잊게 해줄 것 같은 블루베리 쿠키입니다. 익숙한 간식에 가상 현실이라는 이름을 더해, 평범한 일상보다 화면 속의 달콤하고 강렬한 경험을 선택하고 싶어지는 마음을 표현합니다.",
+    specs: [
+      ["FLAVOR", "블루베리를 연상시키는 달콤한 콘셉트"],
+      ["MOOD", "현실과 가상을 섞은 제품 이미지"],
+      ["CONCEPT", "익숙한 일상에서 벗어나려는 욕구"]
+    ]
+  },
+  8: {
+    title: "INSTANT REACTION.",
+    description: "씹는 순간 빠르게 반응할 것 같은 즉각 각성 츄어블 캔디입니다. 간편하게 꺼내 먹을 수 있는 형태와 짧고 강한 제품 메시지를 통해, 기다림 없이 바로 결과를 얻고 싶어 하는 태도를 담았습니다. 각성 효과가 있는 실제 제품이 아닌 가상의 설정입니다.",
+    specs: [
+      ["FORM", "간편하게 씹어 먹는 캔디형 설정"],
+      ["MOMENT", "짧고 빠른 반응을 강조한 연출"],
+      ["CONCEPT", "기다림을 생략한 즉각적인 만족"]
+    ]
+  },
+  9: {
+    title: "ONE LAST SCROLL.",
+    description: "하루를 마무리하는 시간에도 마지막 한 모금을 쉽게 놓지 못하게 만드는 심야 숏폼 도파민 라떼입니다. 밤늦게까지 이어지는 영상 피드처럼 익숙하고 편안한 분위기로 접근하지만, 그 안에 반복 소비의 흐름을 담았습니다.",
+    specs: [
+      ["TIME", "늦은 밤의 소비 습관에서 출발"],
+      ["FLAVOR", "부드럽고 달콤한 라떼 콘셉트"],
+      ["CONCEPT", "마지막이라고 생각한 순간의 반복"]
+    ]
+  },
+  10: {
+    title: "STIMULATION, ALL DAY.",
+    description: "하루 종일 자극이 끊이지 않을 것처럼 보이는 데일리 패치입니다. 몸에 붙이는 간단한 행동만으로 계속해서 만족을 얻을 수 있다는 과장된 약속을 통해, 자극을 일상에 상시적으로 두고 싶어 하는 욕구를 보여줍니다. 실제 피부 부착이나 사용을 위한 제품이 아닙니다.",
+    specs: [
+      ["FORMAT", "하루 사용을 연상시키는 패치형 디자인"],
+      ["ROUTINE", "일상 속에 자극을 고정하는 가상 설정"],
+      ["MESSAGE", "자극이 끊기지 않는 상태에 대한 풍자"]
+    ]
+  }
+};
+
+/* EXTENDED PRODUCT DETAIL CONTENT */
+const extendedDetails = {
+  1: {
+    eyebrow:"THE LOOP OF A LITTLE REWARD",
+    headline:"JUST ONE MORE.\nAND ONE MORE.",
+    intro:"처음에는 단 하나면 충분하다고 생각합니다. 하지만 상자를 열고, 하나를 꺼내고, 달콤한 맛을 느끼는 순간 다음 쿠키를 자연스럽게 떠올리게 됩니다. 무한 도파민 중독 쿠키 BOX는 작은 보상이 반복되는 소비의 흐름을 과장된 간식 패키지로 표현한 가상의 제품입니다.",
+    points:[["01 / OPEN","상자를 여는 순간 시작되는 작은 기대감"],["02 / TASTE","짧고 강렬하게 남는 달콤한 한 입"],["03 / REPEAT","다 먹기도 전에 다음 한 개를 생각하는 순간"]],
+    sceneTitle:"A BOX THAT NEVER FEELS ENOUGH.",
+    scene:"한 개를 먹고 나면 끝나는 것이 아니라, 다음 쿠키를 고르는 행동으로 이어집니다. 상자 안에 남은 수량을 확인하고 다시 손을 뻗는 반복적인 행동을 통해 즉각적인 만족이 어떻게 다음 욕구로 연결되는지 보여줍니다.",
+    banner:"OPEN THE BOX.\nSTART AGAIN.",
+    notice:"본 제품은 미디어 속 반복 소비와 즉각적 보상을 표현하기 위한 가상의 전시용 제품입니다. 실제 식품이 아닙니다."
+  },
+  2: {
+    eyebrow:"ENERGY FOR AN ENDLESS FEED",
+    headline:"DON'T STOP.\nSTAY ON.",
+    intro:"잠깐 쉬어야 할 순간에도 화면을 끄지 못하고 새로운 자극을 찾는 상태를 에너지 드링크의 모습으로 바꾸었습니다. 뇌 자극 에너지 드링크는 강렬한 색과 빠른 광고 문구로 계속 깨어 있고 싶게 만드는 가상의 제품입니다.",
+    points:[["01 / CHARGE","한 모금으로 모든 것이 달라질 것 같은 기대"],["02 / BOOST","더 빠르고 강한 반응을 약속하는 이미지"],["03 / LOOP","휴식보다 다음 자극을 선택하는 습관"]],
+    sceneTitle:"ALWAYS ON, NEVER ENOUGH.",
+    scene:"화면을 보는 시간이 길어질수록 더 많은 콘텐츠를 찾게 되는 상황을 담았습니다. 제품은 에너지를 채워준다고 말하지만, 실제로는 멈추지 못하는 상태 자체를 보여주는 시각적 장치입니다.",
+    banner:"MORE ENERGY.\nMORE CONTENT.",
+    notice:"실제 각성 효과나 건강상 효능이 없는 가상의 전시용 제품입니다."
+  },
+  3: {
+    eyebrow:"A DAILY DOSE OF DISTRACTION",
+    headline:"100 TABLETS.\n100 NEW REASONS.",
+    intro:"지루함이 찾아올 때마다 새로운 자극을 하나씩 꺼내 사용할 수 있다면 어떨까요? 디지털 도파민 캡슐은 만족을 오래 유지하기보다 짧은 자극을 계속해서 소비하는 모습을 의약품 패키지의 형식으로 풍자한 가상의 오브젝트입니다.",
+    points:[["01 / CARRY","언제든 꺼낼 수 있도록 준비된 자극"],["02 / TAKE","생각할 틈 없이 선택하는 간편한 행동"],["03 / REFILL","하나를 사용한 뒤 다시 채우고 싶은 욕구"]],
+    sceneTitle:"A PILL FOR EVERY EMPTY MOMENT.",
+    scene:"기다리는 시간, 이동하는 시간, 잠깐의 공백까지 모두 무언가로 채우려는 습관을 표현합니다. 100정이라는 숫자는 끝없이 이어지는 콘텐츠와 선택지를 상징합니다.",
+    banner:"NEVER RUN OUT\nOF SOMETHING TO WATCH.",
+    notice:"의약품이 아니며 복용할 수 없는 가상의 전시용 제품입니다."
+  },
+  4: {
+    eyebrow:"SMALL DROP, BIG PROMISE",
+    headline:"ONE DROP.\nINSTANT MORE.",
+    intro:"아주 적은 양으로도 커다란 변화를 얻을 수 있다는 광고의 약속을 포션이라는 형태에 담았습니다. 도파민 맥스 포션은 평범한 순간을 특별하게 바꿔줄 것처럼 보이지만, 실제 효능이 아닌 과장된 기대를 판매하는 가상의 제품입니다.",
+    points:[["01 / DROP","한 방울에 모든 것이 담긴 듯한 연출"],["02 / EXPECT","작은 행동으로 큰 만족을 기대하는 마음"],["03 / WANT MORE","효과를 확인하기도 전에 더 원하게 되는 욕구"]],
+    sceneTitle:"THE POWER OF AN EXAGGERATED PROMISE.",
+    scene:"제품의 크기는 작지만 광고 속 약속은 크게 부풀려집니다. 작은 병 하나가 모든 순간을 바꿔줄 것처럼 보이는 장면을 통해 과장된 광고 문구와 소비자의 기대 사이의 간격을 드러냅니다.",
+    banner:"A LITTLE BOTTLE.\nA LOT OF PROMISES.",
+    notice:"실제 사용이나 섭취를 위한 액상이 아닌 가상의 전시용 제품입니다."
+  },
+  5: {
+    eyebrow:"THE NEXT FLAVOR IS WAITING",
+    headline:"POP. TASTE.\nSCROLL. REPEAT.",
+    intro:"하나를 경험하면 다음 것이 궁금해지는 흐름을 톡톡 터지는 젤리의 이미지로 표현했습니다. 알고리즘 맛 스파클링 젤리는 매번 새로운 맛이 등장할 것 같은 기대를 통해 콘텐츠를 계속 넘기는 행동과 닮은 소비 경험을 만듭니다.",
+    points:[["01 / DISCOVER","새로운 맛을 발견하는 순간의 호기심"],["02 / POP","짧고 강하게 느껴지는 감각의 순간"],["03 / NEXT","다음 맛을 확인하기 위해 이어지는 선택"]],
+    sceneTitle:"THERE IS ALWAYS ANOTHER ONE.",
+    scene:"짧은 영상이 끝나자마자 다음 영상이 이어지듯, 젤리 하나의 경험은 다음 젤리에 대한 기대를 만듭니다. 끝이 보이지 않는 선택지를 달콤하고 경쾌한 패키지로 바꾸었습니다.",
+    banner:"NEXT FLAVOR.\nNEXT FIXATION.",
+    notice:"실제 식품이 아닌 가상의 전시용 제품입니다."
+  },
+  6: {
+    eyebrow:"BIGGER SIZE, BIGGER EXPECTATION",
+    headline:"TURN UP\nEVERYTHING.",
+    intro:"더 큰 용량, 더 강한 인상, 더 많은 만족. 하이퍼 포션 500ml는 많이 소비할수록 더 큰 만족을 얻을 수 있다는 생각을 대용량 제품의 모습으로 과장했습니다. 숫자와 크기를 앞세우는 광고의 표현 방식을 보여주는 가상의 제품입니다.",
+    points:[["01 / 500ML","크기만으로 충분함을 약속하는 숫자"],["02 / HYPER","평범함을 부족하게 느끼게 만드는 강도"],["03 / UPGRADE","더 큰 것을 계속 선택하게 되는 흐름"]],
+    sceneTitle:"WHEN MORE BECOMES THE DEFAULT.",
+    scene:"처음에는 충분했던 양도 곧 작게 느껴지고, 더 강한 자극을 찾게 됩니다. 제품의 대용량 설정은 만족의 기준이 계속 높아지는 소비 습관을 시각적으로 표현합니다.",
+    banner:"BIGGER. FASTER.\nMORE AND MORE.",
+    notice:"실제 음료나 효능을 가진 제품이 아닌 가상의 전시용 오브젝트입니다."
+  },
+  7: {
+    eyebrow:"A SWEET WAY OUT OF REALITY",
+    headline:"ESCAPE\nTHE ORDINARY.",
+    intro:"현실의 평범한 순간보다 화면 속의 선명하고 달콤한 장면이 더 매력적으로 느껴질 때가 있습니다. 가상 현실 블루베리 쿠키는 익숙한 간식에 가상 세계의 이미지를 더해 현실보다 자극적인 경험을 선택하고 싶어지는 마음을 표현합니다.",
+    points:[["01 / ENTER","익숙한 일상에서 잠시 벗어나는 상상"],["02 / TASTE","현실보다 선명하게 연출된 달콤함"],["03 / STAY","화면 속 경험에 더 오래 머물고 싶은 마음"]],
+    sceneTitle:"A DIFFERENT WORLD IN EVERY BITE.",
+    scene:"쿠키라는 친숙한 소재에 가상 현실의 이름을 붙여 일상적인 제품을 특별한 경험처럼 보이게 합니다. 현실의 작은 공백을 가상의 자극으로 채우려는 모습을 담았습니다.",
+    banner:"REALITY CAN WAIT.\nYOUR NEXT WORLD CANNOT.",
+    notice:"실제 식품이 아닌 가상의 전시용 제품입니다."
+  },
+  8: {
+    eyebrow:"NO WAITING, JUST REACTING",
+    headline:"INSTANT\nREACTION.",
+    intro:"기다리는 과정 없이 바로 반응을 얻고 싶어 하는 마음을 츄어블 캔디의 간편한 형태로 표현했습니다. 즉각 각성 츄어블 캔디는 짧고 강한 문구를 앞세워 빠른 결과를 약속하는 광고의 방식을 보여주는 가상의 제품입니다.",
+    points:[["01 / QUICK","언제든 바로 꺼낼 수 있는 간편함"],["02 / BITE","생각보다 먼저 이루어지는 즉각적인 행동"],["03 / REACT","반응을 기다리지 못하고 다시 선택하는 습관"]],
+    sceneTitle:"SKIP THE WAIT. CHOOSE THE NEXT.",
+    scene:"빠르게 넘기고, 빠르게 반응하고, 곧바로 다음 것을 찾는 흐름을 캔디의 짧은 소비 경험에 빗대었습니다. 기다림이 사라진 자리에는 더 빠른 자극을 원하는 마음이 남습니다.",
+    banner:"WHY WAIT\nWHEN YOU CAN CLICK?",
+    notice:"실제 섭취나 각성 효과를 위한 제품이 아닌 가상의 전시용 오브젝트입니다."
+  },
+  9: {
+    eyebrow:"ONE MORE BEFORE SLEEP",
+    headline:"JUST ONE\nLAST SCROLL.",
+    intro:"잠들기 전 마지막으로 영상 하나만 보겠다는 생각은 쉽게 끝나지 않습니다. 심야 숏폼 도파민 라떼는 편안한 밤의 음료라는 익숙한 이미지 안에 끝없이 이어지는 짧은 영상 소비 습관을 담은 가상의 제품입니다.",
+    points:[["01 / NIGHT","하루의 끝, 잠깐의 여유를 찾는 시간"],["02 / SIP","편안함을 기대하며 시작하는 한 모금"],["03 / AGAIN","마지막이라고 생각한 뒤 이어지는 다음 영상"]],
+    sceneTitle:"THE NIGHT DOESN'T END HERE.",
+    scene:"하루를 마무리하려고 침대에 누웠지만 화면을 끄지 못하는 상황을 떠올려 보세요. 라떼의 부드러운 이미지와 달리, 그 안에는 계속해서 다음 콘텐츠를 찾는 반복이 숨어 있습니다.",
+    banner:"SIP SLOWLY.\nSCROLL FOREVER.",
+    notice:"실제 음료가 아닌 가상의 전시용 제품입니다."
+  },
+  10: {
+    eyebrow:"STIMULATION AS A DAILY ROUTINE",
+    headline:"KEEP IT ON.\nALL DAY LONG.",
+    intro:"자극을 특별한 순간에만 찾는 것이 아니라 하루의 일부처럼 늘 곁에 두고 싶어 하는 욕구를 데일리 패치의 형태로 표현했습니다. 가상 자극 주입 데일리 패치는 간단한 부착만으로 모든 순간이 달라질 것처럼 말하는 과장 광고를 풍자합니다.",
+    points:[["01 / APPLY","일상의 시작과 함께 붙이는 간단한 행동"],["02 / CONTINUE","자극이 끊기지 않을 것 같은 기대"],["03 / DEPEND","자극이 없는 순간을 어색하게 느끼는 상태"]],
+    sceneTitle:"WHEN STIMULATION BECOMES A ROUTINE.",
+    scene:"매일 반복하는 작은 행동이 어느새 습관이 되듯, 자극을 찾는 행동도 일상의 기본값이 될 수 있습니다. 패치라는 형식을 통해 자극을 몸 가까이에 늘 붙여두려는 태도를 보여줍니다.",
+    banner:"YOUR DAILY DOSE\nOF MORE.",
+    notice:"실제 피부에 부착하거나 사용할 수 없는 가상의 전시용 제품입니다."
+  }
+};
+
+/* IMAGE */
+function imageMarkup(p){
+  return `
+    <img
+      class="product-image"
+      src="${p.image}"
+      alt="${p.name}"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"
+    >
+    <div class="image-placeholder" style="display:none">
+      <div>
+        <b>IMAGE</b>
+        ADD YOUR<br>PRODUCT VISUAL
+      </div>
+    </div>
+  `;
+}
+
+/* BASIC VARIABLES */
+let cart = [];
+let currentProduct = null;
+let currentQty = 1;
+let viewedProductIds = new Set();
+let removeIndexPending = null;
+let rewardShown = false;
+let dealSeconds = 599;
+
+const won = n => "₩ " + n.toLocaleString("ko-KR");
+
+/* PRODUCT RENDER */
+function renderProducts(){
+  document.getElementById("product-grid").innerHTML =
+    products.map((p,i) => `
+      <article class="product-card" onclick="openDetail(${p.id})">
+        <div class="product-visual">
+          ${imageMarkup(p)}
+        </div>
+        <div class="product-meta">
+          <div class="product-name">
+            ${p.name}
+            <div class="product-sub">INSTANT PLEASURE OBJECT</div>
+          </div>
+          <div class="product-price">${won(p.price)}</div>
+        </div>
+      </article>
+    `).join("");
+}
+
+/* INTERACTIVE SHOP TRICKS */
+const reviewTexts=[
+  ["★★★★★","처음엔 그냥 구경하려고 했는데 정신 차려보니 담았어요.","익명 구매자 / 2회 구매"],
+  ["★★★★★","배송은 아직인데 다음 상품이 궁금해요.","회원 0481"],
+  ["★★★★★","왜 샀는지는 모르겠어요. 만족스럽습니다?","재구매 고객"]
+];
+function renderReviews(){const el=document.getElementById('review-grid');if(el)el.innerHTML=reviewTexts.map(r=>`<article class="review-card"><div class="review-stars">${r[0]}</div><p>${r[1]}</p><small>${r[2]}</small></article>`).join('');}
+function startDealTimer(){setInterval(()=>{dealSeconds=dealSeconds>0?dealSeconds-1:599;const el=document.getElementById('deal-timer');if(el)el.textContent=String(Math.floor(dealSeconds/60)).padStart(2,'0')+':'+String(dealSeconds%60).padStart(2,'0');},1000);}
+const liveNames=['서울','부산','대전','인천','수원','성수'];
+function showFakePurchase(){const alertBox=document.getElementById('shop-alert');if(!alertBox)return;const product=products[Math.floor(Math.random()*products.length)];document.getElementById('alert-copy').textContent=`${liveNames[Math.floor(Math.random()*liveNames.length)]}에서 ${product.name} 구매`;alertBox.classList.add('show');setTimeout(()=>alertBox.classList.remove('show'),3700);}
+function startFakeAlerts(){setInterval(showFakePurchase,16000);}
+function openReward(){document.getElementById('reward-modal').classList.add('show');document.getElementById('reward-result').textContent='TAP TO REVEAL';}
+function revealReward(){const prizes=['무료배송 쿠폰','1% 추가 할인','다음 구매 혜택','다시 한번!'];document.getElementById('reward-result').textContent=prizes[Math.floor(Math.random()*prizes.length)];}
+function closeReward(){document.getElementById('reward-modal').classList.remove('show');}
+function closeRemove(){document.getElementById('remove-modal').classList.remove('show');removeIndexPending=null;}
+function confirmRemove(){if(removeIndexPending===null)return;cart.splice(removeIndexPending,1);removeIndexPending=null;updateCount();renderCart();closeRemove();}
+function requestRemove(i){removeIndexPending=i;document.getElementById('remove-copy').textContent='이 상품을 삭제하면 특별 혜택이 사라질 수 있습니다. 그래도 삭제할까요?';document.getElementById('remove-modal').classList.add('show');}
+
+/* PAGE NAVIGATION */
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById("page-" + id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(id === "cart") renderCart();
+}
+
+/* PRODUCT DETAIL */
+function openDetail(id){
+  viewedProductIds.add(id);
+  currentProduct = products.find(p => p.id === id);
+  currentQty = 1;
+
+  document.getElementById("qty-num").textContent = 1;
+  document.getElementById("detail-title").textContent = currentProduct.name;
+  document.getElementById("detail-price").textContent = won(currentProduct.price);
+  document.getElementById("detail-desc").textContent = currentProduct.desc;
+
+  const detailContent = productDetails[id];
+  document.getElementById("detail-long-title").textContent = detailContent.title;
+  document.getElementById("detail-long-desc").textContent = detailContent.description;
+  document.getElementById("detail-spec").innerHTML = detailContent.specs
+    .map(([heading, text]) => `<div><strong>${heading}</strong>${text}</div>`)
+    .join("");
+
+  const extended = extendedDetails[id];
+  document.getElementById("detail-extra").innerHTML = `
+    <section class="detail-story-head">
+      <span class="story-eyebrow">${extended.eyebrow}</span>
+      <h3>${extended.headline}</h3>
+      <span class="story-index">DS® PRODUCT STORY / ${String(id).padStart(3,"0")}</span>
+    </section>
+    <figure class="detail-photo-wide">
+      <img src="${currentProduct.image}" alt="${currentProduct.name} 제품 이미지">
+      <figcaption>DS® VISUAL ARCHIVE / ${String(id).padStart(3,"0")} — PRODUCT VIEW</figcaption>
+    </figure>
+    <section class="detail-story-intro">
+      <span class="story-label">01 — PRODUCT STORY</span>
+      <p>${extended.intro}</p>
+    </section>
+    <section class="detail-story-points">
+      <h4>DESIGNED TO<br>KEEP YOU WANTING.</h4>
+      ${extended.points.map(([label,copy]) => `<div class="detail-story-point"><b>${label}</b><span>${copy}</span></div>`).join("")}
+    </section>
+    <div class="detail-photo-grid">
+      <figure class="detail-photo-card"><img src="${currentProduct.image}" alt="${currentProduct.name} 패키지 이미지"><figcaption>02 / PACKAGE STUDY</figcaption></figure>
+      <figure class="detail-photo-card"><img src="${currentProduct.image}" alt="${currentProduct.name} 제품 비주얼"><figcaption>03 / OBJECT DETAIL</figcaption></figure>
+    </div>
+    <div class="detail-photo-caption"><span>DS® PRODUCT CAMPAIGN</span><span>${currentProduct.name} / VISUAL PRESENTATION</span></div>
+    <section class="detail-editorial">
+      <span class="editorial-label">04 — THE IDEA</span>
+      <div><h4>${extended.sceneTitle}</h4><p>${extended.scene}</p></div>
+    </section>
+    <section class="detail-story-banner"><p>${extended.banner}</p></section>
+    <section class="detail-last-copy"><strong>WANT<br>IT AGAIN?</strong><span>THE MORE YOU SEE, THE MORE YOU WANT. / DS®</span></section>
+    <p class="detail-story-notice">${extended.notice}</p>
+  `;
+
+  const box = document.getElementById("detail-art");
+  box.style.background = currentProduct.tone;
+
+  box.innerHTML =
+    imageMarkup(currentProduct) +
+    '<span class="detail-label">DS® OBJECT STUDY / ' +
+    String(id).padStart(3,"0") +
+    '</span>';
+
+  showPage("detail");
+}
+
+/* QUANTITY */
+function changeQty(n){
+  currentQty = Math.max(1,currentQty+n);
+  document.getElementById("qty-num").textContent = currentQty;
+}
+
+/* CART */
+function addToCartFromDetail(){
+  if(!currentProduct) return;
+
+  const item = cart.find(x => x.id === currentProduct.id);
+
+  if(item){
+    item.qty += currentQty;
+  }else{
+    cart.push({...currentProduct,qty:currentQty});
+  }
+
+  updateCount();
+  showToast("ADDED TO BAG");
+  if(!rewardShown && cart.reduce((sum,x)=>sum+x.qty,0)>=2){rewardShown=true;setTimeout(openReward,700);}
+}
+
+function proceedCheckoutFromDetail(){
+  addToCartFromDetail();
+  showPage("checkout");
+}
+
+function updateCount(){
+  document.getElementById("cart-count").textContent =
+    cart.reduce((s,x) => s+x.qty,0);
+}
+
+function renderCart(){
+  const list = document.getElementById("cart-items-list");
+  const action = document.getElementById("cart-action-area");
+
+  if(!cart.length){
+    list.innerHTML = '<div class="empty">YOUR BAG IS EMPTY.</div>';
+    action.innerHTML = "";
+    return;
+  }
+
+  list.innerHTML = cart.map((x,i) => `
+    <div class="cart-item">
+      <div>
+        <strong>${x.name}</strong>
+        <small>${won(x.price)}　/　QTY ${x.qty}</small>
+      </div>
+      <div>
+        <b class="mono">${won(x.price*x.qty)}</b>
+        <button onclick="requestRemove(${i})">REMOVE</button>
+      </div>
+    </div>
+  `).join("");
+
+  let total = cart.reduce((s,x) => s+x.price*x.qty,0);
+
+  action.innerHTML = `
+    <div class="cart-total">
+      <span>SUBTOTAL</span>
+      <strong>${won(total)}</strong>
+    </div>
+    <button class="btn btn-outline" style="width:100%;margin:0 0 12px" onclick="openReward()">OPEN YOUR BONUS ↗</button>
+    <button class="checkout-submit-btn" onclick="showPage('checkout')">
+      PROCEED TO CHECKOUT　↗
+    </button>
+  `;
+}
+
+function removeFromCart(i){
+  cart.splice(i,1);
+  updateCount();
+  renderCart();
+}
+
+function showToast(t){
+  const el = document.getElementById("toast");
+  el.textContent = t;
+  el.classList.add("show");
+
+  setTimeout(() => {
+    el.classList.remove("show");
+  },1800);
+}
+
+/* FINAL DIGITAL COLLAPSE */
+
+/* FINAL DIGITAL COLLAPSE */
+
+function triggerIllusion(e){
+  e.preventDefault();
+
+  const v = document.getElementById("void");
+  const finalScreen = document.getElementById("final-white-screen");
+  const checkout = document.getElementById("page-checkout");
+
+  // 초기화
+  document.body.classList.remove("payment-tearing");
+  document.body.classList.remove("payment-breaking");
+
+  v.className = "";
+  v.replaceChildren();
+
+  finalScreen.className = "";
+  finalScreen.innerHTML = "";
+
+  document.querySelectorAll(".page-shard").forEach(x => x.remove());
+
+  document.body.style.overflow = "hidden";
+
+  // 0초: 아주 미세한 흔들림부터 시작
+  void document.body.offsetWidth;
+  document.body.classList.add("payment-tearing");
+
+  // 3.5초: 페이지가 조금씩 찢어지기 시작
+  setTimeout(() => {
+    for(let i = 0; i < 30; i++){
+      const shard = checkout.cloneNode(true);
+
+      shard.removeAttribute("id");
+      shard.classList.add("page-shard");
+      shard.setAttribute("aria-hidden", "true");
+
+      const top = Math.random() * 70;
+      const right = Math.random() * 70;
+      const bottom = Math.random() * 70;
+      const left = Math.random() * 70;
+
+      shard.style.clipPath =
+        `inset(${top}% ${right}% ${bottom}% ${left}%)`;
+
+      shard.style.setProperty(
+        "--shard-x",
+        ((Math.random() - .5) * 1100) + "px"
+      );
+
+      shard.style.setProperty(
+        "--shard-y",
+        ((Math.random() - .5) * 1000) + "px"
+      );
+
+      shard.style.setProperty(
+        "--shard-rotate",
+        ((Math.random() - .5) * 120) + "deg"
+      );
+
+      shard.style.setProperty(
+        "--shard-time",
+        (1.2 + Math.random() * .8) + "s"
+      );
+
+      shard.style.setProperty(
+        "--shard-delay",
+        (Math.random() * .25) + "s"
+      );
+
+      document.body.appendChild(shard);
+    }
+  }, 1200);
+
+  // 6초: 컬러 글리치 레이어 준비
+  setTimeout(() => {
+    v.innerHTML = `
+      <div class="void-noise"></div>
+      <div class="void-flash"></div>
+      <div class="void-grid"></div>
+      <div class="void-scanlines"></div>
+    `;
+
+    v.className = "active";
+  }, 2300);
+
+  // 7초: 본격적인 컬러 폭발
+  setTimeout(() => {
+    const colors = [
+      "#d9ff35",
+      "#334bff",
+      "#ff2d79",
+      "#25e8ff",
+      "#ffffff",
+      "#ff5b2e",
+      "#9b35ff",
+      "#ff8c00"
+    ];
+
+    v.classList.add("burst");
+
+    // 가로 글리치 줄
+    for(let i = 0; i < 260; i++){
+      const b = document.createElement("i");
+      b.className = "glitch-bar";
+
+      b.style.setProperty("--h", (2 + Math.random() * 55) + "px");
+      b.style.setProperty("--top", (Math.random() * 100) + "vh");
+      b.style.setProperty("--bar", colors[Math.floor(Math.random() * colors.length)]);
+      b.style.setProperty("--dur", (.35 + Math.random() * .8) + "s");
+      b.style.setProperty("--delay", (Math.random() * .6) + "s");
+
+      v.appendChild(b);
+    }
+
+    // 대량의 컬러 픽셀
+    for(let i = 0; i < 620; i++){
+      const b = document.createElement("i");
+      b.className = "pixel-block";
+
+      const dx = (Math.random() - .5) * 650;
+      const dy = (Math.random() - .5) * 750;
+
+      b.style.setProperty("--x", (Math.random() * 100) + "vw");
+      b.style.setProperty("--y", (Math.random() * 100) + "vh");
+      b.style.setProperty("--w", (4 + Math.random() * 190) + "px");
+      b.style.setProperty("--h", (3 + Math.random() * 75) + "px");
+      b.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+      b.style.setProperty("--dx", dx + "px");
+      b.style.setProperty("--dy", dy + "px");
+      b.style.setProperty("--end-x", (dx * 2.4) + "px");
+      b.style.setProperty("--end-y", (dy * 2.4) + "px");
+      b.style.setProperty("--rot", ((Math.random() - .5) * 180) + "deg");
+      b.style.setProperty("--blur", (Math.random() * 8) + "px");
+      b.style.setProperty("--dur", (1.2 + Math.random() * 1.8) + "s");
+      b.style.setProperty("--delay", (Math.random() * 1.2) + "s");
+
+      v.appendChild(b);
+    }
+
+    // 첫 번째 큰 버벅임
+    v.classList.add("stutter");
+  }, 2800);
+
+
+  // 3.6초: 실제 쇼핑몰처럼 깔끔한 팝업들이 빠르게 겹쳐 쌓인다
+  setTimeout(() => {
+    const layer=document.createElement('div');
+    layer.className='final-popup-layer';
+    v.appendChild(layer);
+    const messages=[
+      ['장바구니에 상품이 남아 있어요','결제를 완료하고 혜택을 받아보세요.','장바구니 확인'],
+      ['오늘만 적용되는 특별 혜택','지금 구매하면 추가 혜택을 받을 수 있어요.','혜택 확인'],
+      ['회원님을 위한 추천 상품','방금 본 상품과 함께 많이 구매했어요.','추천 보기'],
+      ['구매를 완료하시겠어요?','결제 단계가 거의 완료되었습니다.','계속 진행'],
+      ['잠시만요, 혜택이 사라져요','현재 페이지를 나가면 쿠폰이 종료됩니다.','쿠폰 받기'],
+      ['무료 배송 혜택 안내','지금 주문하면 배송비를 절약할 수 있어요.','적용하기'],
+      ['최근 본 상품이 궁금하신가요?','다시 확인할 수 있도록 상품을 저장했어요.','상품 보기'],
+      ['쿠폰이 발급되었습니다','사용 가능한 쿠폰이 계정에 도착했어요.','쿠폰 확인'],
+      ['다른 고객도 보고 있어요','인기 상품은 빠르게 품절될 수 있습니다.','지금 구매'],
+      ['구매 혜택을 놓치지 마세요','오늘 종료되는 이벤트가 있습니다.','이벤트 보기'],
+      ['상품을 비교해 보세요','더 많은 상품을 확인하고 선택해 보세요.','비교하기'],
+      ['추천이 업데이트되었습니다','회원님의 관심에 맞는 상품을 준비했어요.','추천 확인'],
+      ['결제 정보를 확인해 주세요','입력한 정보가 정확한지 확인해 주세요.','확인하기'],
+      ['마지막 확인 단계입니다','주문을 완료하면 혜택이 적용됩니다.','주문 완료'],
+      ['이 상품, 놓치기 아쉬워요','많은 고객이 관심을 보이고 있습니다.','다시 보기'],
+      ['새로운 혜택이 도착했어요','지금 확인할 수 있는 혜택이 있습니다.','열어보기'],
+      ['구매를 잠시 미루시겠어요?','상품을 장바구니에 보관해 드릴게요.','보관하기'],
+      ['맞춤 혜택을 확인하세요','지금 방문한 고객에게만 제공됩니다.','혜택 보기'],
+      ['페이지를 닫기 전에','놓친 상품이 없는지 한 번 더 확인해 보세요.','상품 확인'],
+      ['계속 쇼핑하시겠어요?','더 많은 상품이 기다리고 있습니다.','쇼핑 계속'],
+      ['주문이 거의 완료되었습니다','마지막 단계만 남았습니다.','마무리하기'],
+      ['혜택 안내','현재 적용 가능한 프로모션이 있습니다.','확인'],
+      ['추천 상품 알림','함께 보면 좋은 상품을 준비했습니다.','추천 보기'],
+      ['잠깐만 더 둘러보세요','새로운 상품을 확인해 보세요.','둘러보기'],
+      ['구매 완료까지 얼마 남지 않았어요','지금 완료하면 혜택이 유지됩니다.','완료하기']
+    ];
+    messages.forEach((m,i)=>{
+      const card=document.createElement('div');
+      card.className='final-popup';
+      card.innerHTML=`<div class="popup-head"><span class="popup-dot"></span> DOPAMINE STORE <span class="popup-close">×</span></div><div class="popup-body"><strong>${m[0]}</strong><div class="popup-copy">${m[1]}</div><span class="popup-action ${i%3===0?'':'soft'}">${m[2]}</span></div>`;
+      // 넓게 분산되지만 자연스럽게 겹쳐 쌓이도록 위치와 z-index를 랜덤 배치
+      card.style.left=(Math.random()*84)+'%';
+      card.style.top=(Math.random()*82)+'%';
+      card.style.zIndex=String(10+i);
+      card.style.animationDelay=(Math.random()*.5)+'s';
+      layer.appendChild(card);
+    });
+
+  }, 3600);
+
+  // 10초: 첫 번째 오류가 잠깐 멈췄다가 다시 시작
+  setTimeout(() => {
+    v.classList.remove("stutter");
+  }, 4000);
+
+  // 10.5초: 두 번째로 크게 튀는 순간
+  setTimeout(() => {
+    void v.offsetWidth;
+    v.classList.add("stutter");
+  }, 4300);
+
+  // 14초: 다시 강하게 흔들림
+  setTimeout(() => {
+    v.classList.remove("stutter");
+  }, 5800);
+
+  // 14.5초: 마지막 폭주
+  setTimeout(() => {
+    void v.offsetWidth;
+    v.classList.add("stutter");
+
+    // 마지막 순간에 추가 글리치 줄
+    const colors = [
+      "#d9ff35",
+      "#334bff",
+      "#ff2d79",
+      "#25e8ff",
+      "#ffffff",
+      "#ff5b2e"
+    ];
+
+    for(let i = 0; i < 100; i++){
+      const b = document.createElement("i");
+      b.className = "glitch-bar";
+
+      b.style.setProperty("--h", (3 + Math.random() * 65) + "px");
+      b.style.setProperty("--top", (Math.random() * 100) + "vh");
+      b.style.setProperty("--bar", colors[Math.floor(Math.random() * colors.length)]);
+      b.style.setProperty("--dur", (.25 + Math.random() * .5) + "s");
+      b.style.setProperty("--delay", (Math.random() * .25) + "s");
+
+      v.appendChild(b);
+    }
+  }, 6000);
+
+  // 19초: 모든 효과가 천천히 사라지기 시작
+  setTimeout(() => {
+    v.style.transition = "opacity 1.2s ease";
+    v.style.opacity = "0";
+  }, 7500);
+
+  // 22초: 완전히 빈 흰 화면
+  setTimeout(() => {
+    v.className = "";
+    v.replaceChildren();
+    v.style.display = "none";
+    v.style.opacity = "";
+
+    document.querySelectorAll(".page-shard").forEach(shard => {
+      shard.remove();
+    });
+
+    document.body.classList.remove("payment-tearing");
+    document.body.classList.remove("payment-breaking");
+
+    finalScreen.classList.add("show");
+
+    cart = [];
+    updateCount();
+    document.getElementById("checkout-form").reset();
+  }, 9000);
+}
+
+/* INITIALIZE */
+renderProducts();
+renderReviews();
+startDealTimer();
+startFakeAlerts();
+
+</script>
+</body>
+</html>
